@@ -1,0 +1,30 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Git-Pull') {
+            steps {
+               git branch: 'devops', url: 'https://github.com/ramsahu360/Student-Registration.git'
+                
+            }
+        }
+        stage('Build') {
+            steps {
+                sh '''cd backend
+                    mvn clean package -DskipTests'''
+               
+            }
+        }
+        stage('Test') {
+            steps {
+                echo 'Running tests...'
+                
+            }
+        }
+        stage('Deploy') {
+            steps {
+                echo 'Deploying application...'
+            }
+        }
+    }
+}
