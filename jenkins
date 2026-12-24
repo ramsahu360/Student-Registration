@@ -20,8 +20,8 @@ pipeline {
                withSonarQubeEnv(installationName: 'sonarqube' , credentialsId: 'sonar-token') {
                 sh '''cd backend
                        mvn sonar:sonar 
-                      -Dsonar.projectKey=studentapp 
-                      -Dsonar.projectName=\'studentapp\''''
+                      -Dsonar.projectKey=studentapp '''
+                     
 
 
             }
