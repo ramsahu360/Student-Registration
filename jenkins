@@ -18,7 +18,7 @@ pipeline {
         stage('Test') {
             steps {
                withSonarQubeEnv(installationName: 'sonarqube' , credentialsId: 'sonar-token') {
-                sh '''cd backend/target
+                sh '''cd backend
                     mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \\
                       -Dsonar.projectKey=studentapp \\
                       -Dsonar.projectName=\'studentapp\' \\
