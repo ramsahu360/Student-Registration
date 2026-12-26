@@ -25,8 +25,16 @@ pipeline {
                        -Dsonar.projectName=studentapp
                 '''
         }
+     }
     }
-}
+    stage('Quality-Gate') {
+            steps {
+              timeout(10) 
+              waitForQualityGate abortPipeline: false, credentialsId: 'sonar-cred'   
+               
+            }
+        }
+
     
         stage('Deploy') {
             steps {
