@@ -1,0 +1,40 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Git-pull') {
+            steps {
+               git branch: 'devops', url: 'https://github.com/ramsahu360/Student-Registration.git'
+            }
+        }
+        stage('Backend-image') {
+            steps {
+                sh '''cd backend
+                docker build -t ramsahu360/app-backend:latest .'''
+            }
+        }
+        stage('Frontend-image') {
+            steps {
+                sh '''cd frontend
+                docker build -t ramsahu360/app-frontend:latest .'''
+            }
+        }
+        stage('Docker-Push') {
+            steps {
+                sh '''docker push ramsahu360/app-backend:latest 
+                      docker push ramsahu360/app-frontend:latest '''
+            }
+        }
+        stage('Docker-image-remove') {
+            steps {
+                sh '''docker rmi -f ramsahu360/app-backend:latest 
+                      docker rmi -f ramsahu360/app-frontend:latest '''
+            }
+        }
+         stage('Deploy') {
+            steps {
+                sh 'kubectl apply -f simple-deploy/.'
+         }
+      }
+   } 
+}
