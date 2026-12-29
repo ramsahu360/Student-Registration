@@ -10,13 +10,13 @@ pipeline {
         stage('backend') {
             steps {
                sh '''cd backend
-                docker build -t ramsahu360/be-app:latest'''
+                docker build -t ramsahu360/be-app:latest .'''
             }
         }
          stage('frontend') {
             steps {
                sh '''cd frontend
-                docker build -t ramsahu360/fe-app:latest'''
+                docker build -t ramsahu360/fe-app:latest .'''
             }
         }
         stage('Docker-push') {
