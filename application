@@ -21,8 +21,8 @@ pipeline {
         }
         stage('Docker-Push') {
             steps {
-                sh '''docker push ramsahu360/app-backend:latest 
-                      docker push ramsahu360/app-frontend:latest '''
+                sh '''docker push ramsahu360/ramsahu360/app-backend:latest 
+                      docker push ramsahu360/ramsahu360/app-frontend:latest '''
             }
         }
         stage('Docker-image-remove') {
